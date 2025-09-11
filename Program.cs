@@ -34,36 +34,28 @@ class Program
 
             // Pedir os dois números
             double num1 = LerNumero("Digite o primeiro número: ");
-
             double num2 = LerNumero("Digite o segundo número: ");
 
             double resultado = 0;
-            bool operacaoValida = true;
 
             switch (opcao)
             {
                 case "1":
-                    resultado = num1 + num2;
+                    resultado = Somar(num1, num2);
                     break;
                 case "2":
-                    resultado = num1 - num2;
+                    resultado = Subtrair(num1, num2);
                     break;
                 case "3":
-                    resultado = num1 * num2;
+                    resultado = Multiplicar(num1, num2);
                     break;
                 case "4":
-                    if (num2 == 0)
-                    {
-                        Console.WriteLine("Erro: Divisão por zero!");
-                    }
-                    else
-                    {
-                        resultado = num1 / num2;
-                    }
-                    break;
+                    resultado = Dividir(num1, num2);
+                    break;   
             }
 
-            if (operacaoValida)
+            // Mostra o resultado só se ele for numero valido
+            if (!double.IsNaN(resultado))
             {
                 Console.WriteLine($"Resultado: {resultado}");
             }
@@ -72,6 +64,31 @@ class Program
             Console.WriteLine("Pressione qualquer tecla para continuar...");
             Console.ReadKey();
         }
+    }
+
+    static double Somar(double a, double b)
+    {
+        return a + b;
+    }
+
+    static double Subtrair(double a, double b)
+    {
+        return a - b;
+    }
+
+    static double Multiplicar(double a, double b)
+    {
+        return a * b;
+    }
+
+    static double Dividir(double a, double b)
+    {
+        if (b == 0)
+        {
+            Console.WriteLine("Erro: Divisão por zero!");
+            return double.NaN;
+        }
+        return a / b;
     }
 
     //Metodo par ler e validar números
@@ -86,6 +103,6 @@ class Program
                 return numero;
             }
             Console.WriteLine("Entrada inválida. Por favor, Digite um número válido.");
-        } 
+        }
     }   
 }
